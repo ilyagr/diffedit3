@@ -13,6 +13,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed bugs
 
+## [v0.6.2] - 2026-12-22
+
+No new features, just dependency updates to fix security advisories.
+
+### Breaking changes
+
+* The Rust MSRV is now 1.92 (up from 1.85).
+
+  This is only breaking if you are using `diffedit3` as a library or if you are
+  compiling from source with Rust more than a year old. If this affected you and
+  if you'd prefer I bump the major version of `diffedit3` even for very
+  conservative MSRV bumps, let me know by opening an issue.
+
+### Fixed bugs
+
+* Updated Rust dependencies of `diffedit3` that had security advisories:
+  `bytes` ([RUSTSEC-2026-0007]), `h2` ([RUSTSEC-2026-0258]), `serde_json`
+  ([RUSTSEC-2026-0649], [RUSTSEC-2026-0650], [RUSTSEC-2026-0659]), and `tokio`
+  ([RUSTSEC-2026-0386]).
+
+* The (still unsupported) Tauri binaries now use Tauri 2.13, which fixes
+  further advisories in Tauri and its dependencies.
+
+* Updated the JavaScript build tools (`vite` and its dependencies) used to
+  bundle the webapp. Their advisories affected only the development server and
+  build process, not the bundled webapp.
+
+[RUSTSEC-2026-0007]: https://rustsec.org/advisories/RUSTSEC-2026-0007
+[RUSTSEC-2026-0258]: https://rustsec.org/advisories/RUSTSEC-2026-0258
+[RUSTSEC-2026-0386]: https://rustsec.org/advisories/RUSTSEC-2026-0386
+[RUSTSEC-2026-0649]: https://rustsec.org/advisories/RUSTSEC-2026-0649
+[RUSTSEC-2026-0650]: https://rustsec.org/advisories/RUSTSEC-2026-0650
+[RUSTSEC-2026-0659]: https://rustsec.org/advisories/RUSTSEC-2026-0659
+
 ## [v0.6.1] - 2025-10-14
 
 ### Fixed bugs

@@ -3,7 +3,7 @@ members = ["backend-tauri"]
 default-members = ["."]
 
 [workspace.package]
-version = "0.6.1"  # Also update package.json and tauri.conf.json
+version = "0.6.2"  # Also update package.json and tauri.conf.json
 rust-version = "1.92"  # Also update test.yml
 edition = "2024"
 license = "Apache-2.0"
