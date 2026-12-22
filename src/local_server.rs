@@ -73,7 +73,6 @@ impl ResponseError for ServerHTTPError {
 
 type ExitCodeSender = tokio::sync::mpsc::Sender<ExitCode>;
 
-#[expect(clippy::result_large_err, reason = "has to be fixed in poem")]
 #[handler]
 fn get_merge_data(
     Data(input): Data<&DataInterfacePointer>,
@@ -89,7 +88,6 @@ fn get_merge_data(
     Ok(Json(input.scan().map_err(ServerHTTPError::from)?))
 }
 
-#[expect(clippy::result_large_err, reason = "has to be fixed in poem")]
 #[handler]
 fn save(
     Data(input): Data<&DataInterfacePointer>,
@@ -133,7 +131,7 @@ fn acceptor_to_socket_address(
             format!(
                 "Error: Unexpectedly listening at something other than a socket address or at no \
                  address: {:?}",
-                &acceptor.local_addr()
+                acceptor.local_addr()
             ),
         )),
     }
