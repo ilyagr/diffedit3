@@ -49,7 +49,7 @@ function requireCodemirror() {
   (function(module, exports) {
     (function(global, factory) {
       module.exports = factory();
-    })(codemirror, function() {
+    })(codemirror, (function() {
       var userAgent = navigator.userAgent;
       var platform = navigator.platform;
       var gecko = /gecko\/\d/i.test(userAgent);
@@ -181,14 +181,14 @@ function requireCodemirror() {
           node.className += (current ? " " : "") + cls;
         }
       }
-      function joinClasses(a2, b) {
+      function joinClasses(a2, b2) {
         var as = a2.split(" ");
         for (var i3 = 0; i3 < as.length; i3++) {
-          if (as[i3] && !classTest(as[i3]).test(b)) {
-            b += " " + as[i3];
+          if (as[i3] && !classTest(as[i3]).test(b2)) {
+            b2 += " " + as[i3];
           }
         }
-        return b;
+        return b2;
       }
       var selectInput = function(node) {
         node.select();
@@ -229,7 +229,7 @@ function requireCodemirror() {
           target = {};
         }
         for (var prop2 in obj) {
-          if (obj.hasOwnProperty(prop2) && (overwrite !== false || !target.hasOwnProperty(prop2))) {
+          if (Object.prototype.hasOwnProperty.call(obj, prop2) && (overwrite !== false || !Object.prototype.hasOwnProperty.call(target, prop2))) {
             target[prop2] = obj[prop2];
           }
         }
@@ -435,7 +435,7 @@ function requireCodemirror() {
         }
         return found != null ? found : bidiOther;
       }
-      var bidiOrdering = /* @__PURE__ */ function() {
+      var bidiOrdering = /* @__PURE__ */ (function() {
         var lowTypes = "bbbbbbbbbtstwsbbbbbbbbbbbbbbssstwNN%%%NNNNNN,N,N1111111111NNNNNNNLLLLLLLLLLLLLLLLLLLLLLLLLLNNNNNNLLLLLLLLLLLLLLLLLLLLLLLLLLNNNNbbbbbbsbbbbbbbbbbbbbbbbbbbbbbbbbb,N%%%%NNNNLNNNNN%%11NLNNN1LNNNNNLLLLLLLLLLLLLLLLLLLLLLLNLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLN";
         var arabicTypes = "nnnnnnNNr%%r,rNNmmmmmmmmmmmrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmmmmmmmmmmmmmmmnnnnnnnnnn%nnrrrmrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrmmmmmmmnNmmmmmmrrmmNmmmmrr1111111111";
         function charType(code) {
@@ -508,8 +508,8 @@ function requireCodemirror() {
               for (end = i$4 + 1; end < len && types[end] == "%"; ++end) {
               }
               var replace = i$4 && types[i$4 - 1] == "!" || end < len && types[end] == "1" ? "1" : "N";
-              for (var j2 = i$4; j2 < end; ++j2) {
-                types[j2] = replace;
+              for (var j = i$4; j < end; ++j) {
+                types[j] = replace;
               }
               i$4 = end - 1;
             }
@@ -580,7 +580,7 @@ function requireCodemirror() {
           }
           return direction == "rtl" ? order.reverse() : order;
         };
-      }();
+      })();
       function getOrder(line, direction) {
         var order = line.order;
         if (order == null) {
@@ -684,28 +684,28 @@ function requireCodemirror() {
         return e2.target || e2.srcElement;
       }
       function e_button(e2) {
-        var b = e2.which;
-        if (b == null) {
+        var b2 = e2.which;
+        if (b2 == null) {
           if (e2.button & 1) {
-            b = 1;
+            b2 = 1;
           } else if (e2.button & 2) {
-            b = 3;
+            b2 = 3;
           } else if (e2.button & 4) {
-            b = 2;
+            b2 = 2;
           }
         }
-        if (mac && e2.ctrlKey && b == 1) {
-          b = 3;
+        if (mac && e2.ctrlKey && b2 == 1) {
+          b2 = 3;
         }
-        return b;
+        return b2;
       }
-      var dragAndDrop = function() {
+      var dragAndDrop = (function() {
         if (ie && ie_version < 9) {
           return false;
         }
         var div = elt("div");
         return "draggable" in div || "dragDrop" in div;
-      }();
+      })();
       var zwspSupported;
       function zeroWidthElement(measure) {
         if (zwspSupported == null) {
@@ -771,14 +771,14 @@ function requireCodemirror() {
         }
         return range2.compareEndPoints("StartToEnd", range2) != 0;
       };
-      var hasCopyEvent = function() {
+      var hasCopyEvent = (function() {
         var e2 = elt("div");
         if ("oncopy" in e2) {
           return true;
         }
         e2.setAttribute("oncopy", "return;");
         return typeof e2.oncopy == "function";
-      }();
+      })();
       var badZoomedRects = null;
       function hasBadZoomedRects(measure) {
         if (badZoomedRects != null) {
@@ -1102,20 +1102,20 @@ function requireCodemirror() {
         this.ch = ch;
         this.sticky = sticky;
       }
-      function cmp(a2, b) {
-        return a2.line - b.line || a2.ch - b.ch;
+      function cmp(a2, b2) {
+        return a2.line - b2.line || a2.ch - b2.ch;
       }
-      function equalCursorPos(a2, b) {
-        return a2.sticky == b.sticky && cmp(a2, b) == 0;
+      function equalCursorPos(a2, b2) {
+        return a2.sticky == b2.sticky && cmp(a2, b2) == 0;
       }
       function copyPos(x2) {
         return Pos(x2.line, x2.ch);
       }
-      function maxPos(a2, b) {
-        return cmp(a2, b) < 0 ? b : a2;
+      function maxPos(a2, b2) {
+        return cmp(a2, b2) < 0 ? b2 : a2;
       }
-      function minPos(a2, b) {
-        return cmp(a2, b) < 0 ? a2 : b;
+      function minPos(a2, b2) {
+        return cmp(a2, b2) < 0 ? a2 : b2;
       }
       function clipLine(doc2, n2) {
         return Math.max(doc2.first, Math.min(n2, doc2.first + doc2.size - 1));
@@ -1615,12 +1615,12 @@ function requireCodemirror() {
         var parts = [{ from, to }];
         for (var i3 = 0; i3 < markers.length; ++i3) {
           var mk = markers[i3], m2 = mk.find(0);
-          for (var j2 = 0; j2 < parts.length; ++j2) {
-            var p2 = parts[j2];
+          for (var j = 0; j < parts.length; ++j) {
+            var p2 = parts[j];
             if (cmp(p2.to, m2.from) < 0 || cmp(p2.from, m2.to) > 0) {
               continue;
             }
-            var newParts = [j2, 1], dfrom = cmp(p2.from, m2.from), dto = cmp(p2.to, m2.to);
+            var newParts = [j, 1], dfrom = cmp(p2.from, m2.from), dto = cmp(p2.to, m2.to);
             if (dfrom < 0 || !mk.inclusiveLeft && !dfrom) {
               newParts.push({ from: p2.from, to: m2.from });
             }
@@ -1628,7 +1628,7 @@ function requireCodemirror() {
               newParts.push({ from: m2.to, to: p2.to });
             }
             parts.splice.apply(parts, newParts);
-            j2 += newParts.length - 3;
+            j += newParts.length - 3;
           }
         }
         return parts;
@@ -1658,21 +1658,21 @@ function requireCodemirror() {
       function extraRight(marker) {
         return marker.inclusiveRight ? 1 : 0;
       }
-      function compareCollapsedMarkers(a2, b) {
-        var lenDiff = a2.lines.length - b.lines.length;
+      function compareCollapsedMarkers(a2, b2) {
+        var lenDiff = a2.lines.length - b2.lines.length;
         if (lenDiff != 0) {
           return lenDiff;
         }
-        var aPos = a2.find(), bPos = b.find();
-        var fromCmp = cmp(aPos.from, bPos.from) || extraLeft(a2) - extraLeft(b);
+        var aPos = a2.find(), bPos = b2.find();
+        var fromCmp = cmp(aPos.from, bPos.from) || extraLeft(a2) - extraLeft(b2);
         if (fromCmp) {
           return -fromCmp;
         }
-        var toCmp = cmp(aPos.to, bPos.to) || extraRight(a2) - extraRight(b);
+        var toCmp = cmp(aPos.to, bPos.to) || extraRight(a2) - extraRight(b2);
         if (toCmp) {
           return toCmp;
         }
-        return b.id - a2.id;
+        return b2.id - a2.id;
       }
       function collapsedSpanAtSide(line, start) {
         var sps = sawCollapsedSpans && line.markedSpans, found;
@@ -2110,8 +2110,8 @@ function requireCodemirror() {
             collapsed = null;
             nextChange = Infinity;
             var foundBookmarks = [], endStyles = void 0;
-            for (var j2 = 0; j2 < spans.length; ++j2) {
-              var sp = spans[j2], m2 = sp.marker;
+            for (var j = 0; j < spans.length; ++j) {
+              var sp = spans[j], m2 = sp.marker;
               if (m2.type == "bookmark" && sp.from == pos && m2.widgetNode) {
                 foundBookmarks.push(m2);
               } else if (sp.from <= pos && (sp.to == null || sp.to > pos || m2.collapsed && sp.to == pos && sp.from == pos)) {
@@ -2238,8 +2238,8 @@ function requireCodemirror() {
           for (; i3 < callbacks.length; i3++) {
             callbacks[i3].call(null);
           }
-          for (var j2 = 0; j2 < group.ops.length; j2++) {
-            var op = group.ops[j2];
+          for (var j = 0; j < group.ops.length; j++) {
+            var op = group.ops[j];
             if (op.cursorActivityHandlers) {
               while (op.cursorActivityCalled < op.cursorActivityHandlers.length) {
                 op.cursorActivityHandlers[op.cursorActivityCalled++].call(null, op.cm);
@@ -2291,8 +2291,8 @@ function requireCodemirror() {
         }
       }
       function updateLineForChanges(cm, lineView, lineN, dims) {
-        for (var j2 = 0; j2 < lineView.changes.length; j2++) {
-          var type = lineView.changes[j2];
+        for (var j = 0; j < lineView.changes.length; j++) {
+          var type = lineView.changes[j];
           if (type == "text") {
             updateLineText(cm, lineView);
           } else if (type == "gutter") {
@@ -3433,8 +3433,8 @@ function requireCodemirror() {
           otherCursor.style.height = (pos.other.bottom - pos.other.top) * 0.85 + "px";
         }
       }
-      function cmpCoords(a2, b) {
-        return a2.top - b.top || a2.left - b.left;
+      function cmpCoords(a2, b2) {
+        return a2.top - b2.top || a2.left - b2.left;
       }
       function drawSelectionRange(cm, range2, output) {
         var display = cm.display, doc2 = cm.doc;
@@ -3641,8 +3641,8 @@ function requireCodemirror() {
             updateLineHeight(cur.line, height);
             updateWidgetHeight(cur.line);
             if (cur.rest) {
-              for (var j2 = 0; j2 < cur.rest.length; j2++) {
-                updateWidgetHeight(cur.rest[j2]);
+              for (var j = 0; j < cur.rest.length; j++) {
+                updateWidgetHeight(cur.rest[j]);
               }
             }
           }
@@ -4572,8 +4572,8 @@ function requireCodemirror() {
             }
             var align = view[i3].alignable;
             if (align) {
-              for (var j2 = 0; j2 < align.length; j2++) {
-                align[j2].style.left = left;
+              for (var j = 0; j < align.length; j++) {
+                align[j].style.left = left;
               }
             }
           }
@@ -4896,8 +4896,8 @@ function requireCodemirror() {
       function normalizeSelection(cm, ranges, primIndex) {
         var mayTouch = cm && cm.options.selectionsMayTouch;
         var prim = ranges[primIndex];
-        ranges.sort(function(a2, b) {
-          return cmp(a2.from(), b.from());
+        ranges.sort(function(a2, b2) {
+          return cmp(a2.from(), b2.from());
         });
         primIndex = indexOf(ranges, prim);
         for (var i3 = 1; i3 < ranges.length; i3++) {
@@ -5243,8 +5243,8 @@ function requireCodemirror() {
         for (var i3 = 0; i3 < old.length; ++i3) {
           var oldCur = old[i3], stretchCur = stretched[i3];
           if (oldCur && stretchCur) {
-            spans: for (var j2 = 0; j2 < stretchCur.length; ++j2) {
-              var span = stretchCur[j2];
+            spans: for (var j = 0; j < stretchCur.length; ++j) {
+              var span = stretchCur[j];
               for (var k2 = 0; k2 < oldCur.length; ++k2) {
                 if (oldCur[k2].marker == span.marker) {
                   continue spans;
@@ -5268,8 +5268,8 @@ function requireCodemirror() {
           }
           var changes = event.changes, newChanges = [];
           copy.push({ changes: newChanges });
-          for (var j2 = 0; j2 < changes.length; ++j2) {
-            var change = changes[j2], m2 = void 0;
+          for (var j = 0; j < changes.length; ++j) {
+            var change = changes[j], m2 = void 0;
             newChanges.push({ from: change.from, to: change.to, text: change.text });
             if (newGroup) {
               for (var prop2 in change) {
@@ -5767,9 +5767,9 @@ function requireCodemirror() {
               sub = array[i3] = sub.deepCopy();
               sub.copied = true;
             }
-            for (var j2 = 0; j2 < sub.ranges.length; j2++) {
-              rebaseHistSelSingle(sub.ranges[j2].anchor, from, to, diff);
-              rebaseHistSelSingle(sub.ranges[j2].head, from, to, diff);
+            for (var j = 0; j < sub.ranges.length; j++) {
+              rebaseHistSelSingle(sub.ranges[j].anchor, from, to, diff);
+              rebaseHistSelSingle(sub.ranges[j].head, from, to, diff);
             }
             continue;
           }
@@ -6343,11 +6343,11 @@ function requireCodemirror() {
           linkedDocs(marker.primary.doc, function(d2) {
             return linked.push(d2);
           });
-          for (var j2 = 0; j2 < marker.markers.length; j2++) {
-            var subMarker = marker.markers[j2];
+          for (var j = 0; j < marker.markers.length; j++) {
+            var subMarker = marker.markers[j];
             if (indexOf(linked, subMarker.doc) == -1) {
               subMarker.parent = null;
-              marker.markers.splice(j2--, 1);
+              marker.markers.splice(j--, 1);
             }
           }
         };
@@ -7866,22 +7866,22 @@ function requireCodemirror() {
           return false;
         }
         if (e2.shiftKey && !cm.state.keySeq) {
-          return dispatchKey(cm, "Shift-" + name, e2, function(b) {
-            return doHandleBinding(cm, b, true);
-          }) || dispatchKey(cm, name, e2, function(b) {
-            if (typeof b == "string" ? /^go[A-Z]/.test(b) : b.motion) {
-              return doHandleBinding(cm, b);
+          return dispatchKey(cm, "Shift-" + name, e2, function(b2) {
+            return doHandleBinding(cm, b2, true);
+          }) || dispatchKey(cm, name, e2, function(b2) {
+            if (typeof b2 == "string" ? /^go[A-Z]/.test(b2) : b2.motion) {
+              return doHandleBinding(cm, b2);
             }
           });
         } else {
-          return dispatchKey(cm, name, e2, function(b) {
-            return doHandleBinding(cm, b);
+          return dispatchKey(cm, name, e2, function(b2) {
+            return doHandleBinding(cm, b2);
           });
         }
       }
       function handleCharBinding(cm, e2, ch) {
-        return dispatchKey(cm, "'" + ch + "'", e2, function(b) {
-          return doHandleBinding(cm, b, true);
+        return dispatchKey(cm, "'" + ch + "'", e2, function(b2) {
+          return doHandleBinding(cm, b2, true);
         });
       }
       var lastStoppedKey = null;
@@ -8995,8 +8995,8 @@ function requireCodemirror() {
           var mode = cm.getModeAt(range2.head);
           var indented = false;
           if (mode.electricChars) {
-            for (var j2 = 0; j2 < mode.electricChars.length; j2++) {
-              if (inserted.indexOf(mode.electricChars.charAt(j2)) > -1) {
+            for (var j = 0; j < mode.electricChars.length; j++) {
+              if (inserted.indexOf(mode.electricChars.charAt(j)) > -1) {
                 indented = indentLine(cm, range2.head.line, "smart");
                 break;
               }
@@ -9129,8 +9129,8 @@ function requireCodemirror() {
                 var from = range2.from(), to = range2.to();
                 var start = Math.max(end, from.line);
                 end = Math.min(this.lastLine(), to.line - (to.ch ? 0 : 1)) + 1;
-                for (var j2 = start; j2 < end; ++j2) {
-                  indentLine(this, j2, how);
+                for (var j = start; j < end; ++j) {
+                  indentLine(this, j, how);
                 }
                 var newRanges = this.doc.sel.ranges;
                 if (from.ch == 0 && ranges.length == newRanges.length && newRanges[i3].from().ch > 0) {
@@ -10243,13 +10243,13 @@ function requireCodemirror() {
         function find(textNode2, topNode2, offset2) {
           for (var i3 = -1; i3 < (maps ? maps.length : 0); i3++) {
             var map2 = i3 < 0 ? measure.map : maps[i3];
-            for (var j2 = 0; j2 < map2.length; j2 += 3) {
-              var curNode = map2[j2 + 2];
+            for (var j = 0; j < map2.length; j += 3) {
+              var curNode = map2[j + 2];
               if (curNode == textNode2 || curNode == topNode2) {
                 var line2 = lineNo(i3 < 0 ? lineView.line : lineView.rest[i3]);
-                var ch = map2[j2] + offset2;
+                var ch = map2[j] + offset2;
                 if (offset2 < 0 || curNode != textNode2) {
-                  ch = map2[j2 + (offset2 ? 1 : 0)];
+                  ch = map2[j + (offset2 ? 1 : 0)];
                 }
                 return Pos(line2, ch);
               }
@@ -10748,11 +10748,11 @@ function requireCodemirror() {
       var dontDelegate = "iter insert remove copy getEditor constructor".split(" ");
       for (var prop in Doc.prototype) {
         if (Doc.prototype.hasOwnProperty(prop) && indexOf(dontDelegate, prop) < 0) {
-          CodeMirror2.prototype[prop] = /* @__PURE__ */ function(method) {
+          CodeMirror2.prototype[prop] = /* @__PURE__ */ (function(method) {
             return function() {
               return method.apply(this.doc, arguments);
             };
-          }(Doc.prototype[prop]);
+          })(Doc.prototype[prop]);
         }
       }
       eventMixin(Doc);
@@ -10778,9 +10778,9 @@ function requireCodemirror() {
       };
       CodeMirror2.fromTextArea = fromTextArea;
       addLegacyProps(CodeMirror2);
-      CodeMirror2.version = "5.65.20";
+      CodeMirror2.version = "5.65.21";
       return CodeMirror2;
-    });
+    }));
   })(codemirror$1);
   return codemirror$1.exports;
 }
@@ -11069,9 +11069,9 @@ function requireMerge() {
             pending = true;
             if (tp == type) {
               var end = moveOver(pos, str, true);
-              var a2 = posMax(top, pos), b = posMin(bot, end);
-              if (!posEq(a2, b))
-                marks.push(editor.markText(a2, b, { className: cls }));
+              var a2 = posMax(top, pos), b2 = posMin(bot, end);
+              if (!posEq(a2, b2))
+                marks.push(editor.markText(a2, b2, { className: cls }));
               pos = end;
             }
           }
@@ -11160,10 +11160,10 @@ function requireMerge() {
       }
       function findAlignedLines(dv, other) {
         var alignable = alignableFor(dv.edit, dv.chunks, false), result = [];
-        if (other) for (var i2 = 0, j2 = 0; i2 < other.chunks.length; i2++) {
+        if (other) for (var i2 = 0, j = 0; i2 < other.chunks.length; i2++) {
           var n2 = other.chunks[i2].editTo;
-          while (j2 < alignable.length && alignable[j2] < n2) j2++;
-          if (j2 == alignable.length || alignable[j2] != n2) alignable.splice(j2++, 0, n2);
+          while (j < alignable.length && alignable[j] < n2) j++;
+          if (j == alignable.length || alignable[j] != n2) alignable.splice(j++, 0, n2);
         }
         for (var i2 = 0; i2 < alignable.length; i2++)
           result.push([alignable[i2], null, null]);
@@ -11423,9 +11423,9 @@ function requireMerge() {
         else return obj.getValue();
       }
       var dmp;
-      function getDiff(a2, b, ignoreWhitespace) {
+      function getDiff(a2, b2, ignoreWhitespace) {
         if (!dmp) dmp = new diff_match_patch();
-        var diff = dmp.diff_main(a2, b);
+        var diff = dmp.diff_main(a2, b2);
         for (var i2 = 0; i2 < diff.length; ++i2) {
           var part = diff[i2];
           if (ignoreWhitespace ? !/[^ \t]/.test(part[1]) : !part[1]) {
@@ -11730,14 +11730,14 @@ function requireMerge() {
             this.set(from + nAfter, F_WIDGET_BELOW);
         }
       };
-      function posMin(a2, b) {
-        return (a2.line - b.line || a2.ch - b.ch) < 0 ? a2 : b;
+      function posMin(a2, b2) {
+        return (a2.line - b2.line || a2.ch - b2.ch) < 0 ? a2 : b2;
       }
-      function posMax(a2, b) {
-        return (a2.line - b.line || a2.ch - b.ch) > 0 ? a2 : b;
+      function posMax(a2, b2) {
+        return (a2.line - b2.line || a2.ch - b2.ch) > 0 ? a2 : b2;
       }
-      function posEq(a2, b) {
-        return a2.line == b.line && a2.ch == b.ch;
+      function posEq(a2, b2) {
+        return a2.line == b2.line && a2.ch == b2.ch;
       }
       function findPrevDiff(chunks, start, isOrig) {
         for (var i2 = chunks.length - 1; i2 >= 0; i2--) {
@@ -11912,8 +11912,8 @@ function requireDiff_match_patch() {
                   count_delete + count_insert
                 );
                 pointer = pointer - count_delete - count_insert;
-                for (var j2 = a2.length - 1; j2 >= 0; j2--) {
-                  diffs.splice(pointer, 0, a2[j2]);
+                for (var j = a2.length - 1; j >= 0; j--) {
+                  diffs.splice(pointer, 0, a2[j]);
                 }
                 pointer = pointer + a2.length;
               }
@@ -12217,24 +12217,24 @@ function requireDiff_match_patch() {
       var dmp = this;
       function diff_halfMatchI(longtext2, shorttext2, i2) {
         var seed = longtext2.substring(i2, i2 + Math.floor(longtext2.length / 4));
-        var j2 = -1;
+        var j = -1;
         var best_common = "";
         var best_longtext_a, best_longtext_b, best_shorttext_a, best_shorttext_b;
-        while ((j2 = shorttext2.indexOf(seed, j2 + 1)) != -1) {
+        while ((j = shorttext2.indexOf(seed, j + 1)) != -1) {
           var prefixLength = dmp.diff_commonPrefix(
             longtext2.substring(i2),
-            shorttext2.substring(j2)
+            shorttext2.substring(j)
           );
           var suffixLength = dmp.diff_commonSuffix(
             longtext2.substring(0, i2),
-            shorttext2.substring(0, j2)
+            shorttext2.substring(0, j)
           );
           if (best_common.length < suffixLength + prefixLength) {
-            best_common = shorttext2.substring(j2 - suffixLength, j2) + shorttext2.substring(j2, j2 + prefixLength);
+            best_common = shorttext2.substring(j - suffixLength, j) + shorttext2.substring(j, j + prefixLength);
             best_longtext_a = longtext2.substring(0, i2 - suffixLength);
             best_longtext_b = longtext2.substring(i2 + prefixLength);
-            best_shorttext_a = shorttext2.substring(0, j2 - suffixLength);
-            best_shorttext_b = shorttext2.substring(j2 + prefixLength);
+            best_shorttext_a = shorttext2.substring(0, j - suffixLength);
+            best_shorttext_b = shorttext2.substring(j + prefixLength);
           }
         }
         if (best_common.length >= longtext2.length / 2) {
@@ -12760,18 +12760,18 @@ function requireDiff_match_patch() {
         var finish = Math.min(loc + bin_mid, text.length) + pattern.length;
         var rd = Array(finish + 2);
         rd[finish + 1] = (1 << d2) - 1;
-        for (var j2 = finish; j2 >= start; j2--) {
-          var charMatch = s2[text.charAt(j2 - 1)];
+        for (var j = finish; j >= start; j--) {
+          var charMatch = s2[text.charAt(j - 1)];
           if (d2 === 0) {
-            rd[j2] = (rd[j2 + 1] << 1 | 1) & charMatch;
+            rd[j] = (rd[j + 1] << 1 | 1) & charMatch;
           } else {
-            rd[j2] = (rd[j2 + 1] << 1 | 1) & charMatch | ((last_rd[j2 + 1] | last_rd[j2]) << 1 | 1) | last_rd[j2 + 1];
+            rd[j] = (rd[j + 1] << 1 | 1) & charMatch | ((last_rd[j + 1] | last_rd[j]) << 1 | 1) | last_rd[j + 1];
           }
-          if (rd[j2] & matchmask) {
-            var score = match_bitapScore(d2, j2 - 1);
+          if (rd[j] & matchmask) {
+            var score = match_bitapScore(d2, j - 1);
             if (score <= score_threshold) {
               score_threshold = score;
-              best_loc = j2 - 1;
+              best_loc = j - 1;
               if (best_loc > loc) {
                 start = Math.max(1, 2 * loc - best_loc);
               } else {
@@ -13234,73 +13234,68 @@ globalThis.DIFF_ADD = diff_match_patchExports.DIFF_ADD;
 globalThis.DIFF_EQUAL = diff_match_patchExports.DIFF_EQUAL;
 globalThis.DIFF_INSERT = diff_match_patchExports.DIFF_INSERT;
 globalThis.DIFF_DELETE = diff_match_patchExports.DIFF_DELETE;
-/**
- * @license
- * Copyright 2017 Google LLC
- * SPDX-License-Identifier: BSD-3-Clause
- */
-const t = globalThis, i = t.trustedTypes, s = i ? i.createPolicy("lit-html", { createHTML: (t2) => t2 }) : void 0, e = "$lit$", h = `lit$${Math.random().toFixed(9).slice(2)}$`, o = "?" + h, n = `<${o}>`, r = document, l = () => r.createComment(""), c = (t2) => null === t2 || "object" != typeof t2 && "function" != typeof t2, a = Array.isArray, u = (t2) => a(t2) || "function" == typeof t2?.[Symbol.iterator], d = "[ 	\n\f\r]", f = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, v = /-->/g, _ = />/g, m = RegExp(`>|${d}(?:([^\\s"'>=/]+)(${d}*=${d}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), p = /'/g, g = /"/g, $ = /^(?:script|style|textarea|title)$/i, y = (t2) => (i2, ...s2) => ({ _$litType$: t2, strings: i2, values: s2 }), x = y(1), T = Symbol.for("lit-noChange"), E = Symbol.for("lit-nothing"), A = /* @__PURE__ */ new WeakMap(), C = r.createTreeWalker(r, 129);
-function P(t2, i2) {
-  if (!a(t2) || !t2.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return void 0 !== s ? s.createHTML(i2) : i2;
+const t = globalThis, i = (t2) => t2, s = t.trustedTypes, e = s ? s.createPolicy("lit-html", { createHTML: (t2) => t2 }) : void 0, h = "$lit$", o = `lit$${Math.random().toFixed(9).slice(2)}$`, n = "?" + o, r = `<${n}>`, l = document, c = () => l.createComment(""), a = (t2) => null === t2 || "object" != typeof t2 && "function" != typeof t2, u = Array.isArray, d = (t2) => u(t2) || "function" == typeof t2?.[Symbol.iterator], f = "[ 	\n\f\r]", v = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _ = /-->/g, m = />/g, p = RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), g = /'/g, $ = /"/g, y = /^(?:script|style|textarea|title)$/i, x = (t2) => (i2, ...s2) => ({ _$litType$: t2, strings: i2, values: s2 }), b = x(1), E = /* @__PURE__ */ Symbol.for("lit-noChange"), A = /* @__PURE__ */ Symbol.for("lit-nothing"), C = /* @__PURE__ */ new WeakMap(), P = l.createTreeWalker(l, 129);
+function V(t2, i2) {
+  if (!u(t2) || !t2.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return void 0 !== e ? e.createHTML(i2) : i2;
 }
-const V = (t2, i2) => {
-  const s2 = t2.length - 1, o2 = [];
-  let r2, l2 = 2 === i2 ? "<svg>" : 3 === i2 ? "<math>" : "", c2 = f;
+const N = (t2, i2) => {
+  const s2 = t2.length - 1, e2 = [];
+  let n2, l2 = 2 === i2 ? "<svg>" : 3 === i2 ? "<math>" : "", c2 = v;
   for (let i3 = 0; i3 < s2; i3++) {
     const s3 = t2[i3];
-    let a2, u2, d2 = -1, y2 = 0;
-    for (; y2 < s3.length && (c2.lastIndex = y2, u2 = c2.exec(s3), null !== u2); ) y2 = c2.lastIndex, c2 === f ? "!--" === u2[1] ? c2 = v : void 0 !== u2[1] ? c2 = _ : void 0 !== u2[2] ? ($.test(u2[2]) && (r2 = RegExp("</" + u2[2], "g")), c2 = m) : void 0 !== u2[3] && (c2 = m) : c2 === m ? ">" === u2[0] ? (c2 = r2 ?? f, d2 = -1) : void 0 === u2[1] ? d2 = -2 : (d2 = c2.lastIndex - u2[2].length, a2 = u2[1], c2 = void 0 === u2[3] ? m : '"' === u2[3] ? g : p) : c2 === g || c2 === p ? c2 = m : c2 === v || c2 === _ ? c2 = f : (c2 = m, r2 = void 0);
-    const x2 = c2 === m && t2[i3 + 1].startsWith("/>") ? " " : "";
-    l2 += c2 === f ? s3 + n : d2 >= 0 ? (o2.push(a2), s3.slice(0, d2) + e + s3.slice(d2) + h + x2) : s3 + h + (-2 === d2 ? i3 : x2);
+    let a2, u2, d2 = -1, f2 = 0;
+    for (; f2 < s3.length && (c2.lastIndex = f2, u2 = c2.exec(s3), null !== u2); ) f2 = c2.lastIndex, c2 === v ? "!--" === u2[1] ? c2 = _ : void 0 !== u2[1] ? c2 = m : void 0 !== u2[2] ? (y.test(u2[2]) && (n2 = RegExp("</" + u2[2], "g")), c2 = p) : void 0 !== u2[3] && (c2 = p) : c2 === p ? ">" === u2[0] ? (c2 = n2 ?? v, d2 = -1) : void 0 === u2[1] ? d2 = -2 : (d2 = c2.lastIndex - u2[2].length, a2 = u2[1], c2 = void 0 === u2[3] ? p : '"' === u2[3] ? $ : g) : c2 === $ || c2 === g ? c2 = p : c2 === _ || c2 === m ? c2 = v : (c2 = p, n2 = void 0);
+    const x2 = c2 === p && t2[i3 + 1].startsWith("/>") ? " " : "";
+    l2 += c2 === v ? s3 + r : d2 >= 0 ? (e2.push(a2), s3.slice(0, d2) + h + s3.slice(d2) + o + x2) : s3 + o + (-2 === d2 ? i3 : x2);
   }
-  return [P(t2, l2 + (t2[s2] || "<?>") + (2 === i2 ? "</svg>" : 3 === i2 ? "</math>" : "")), o2];
+  return [V(t2, l2 + (t2[s2] || "<?>") + (2 === i2 ? "</svg>" : 3 === i2 ? "</math>" : "")), e2];
 };
-class N {
-  constructor({ strings: t2, _$litType$: s2 }, n2) {
+class S {
+  constructor({ strings: t2, _$litType$: i2 }, e2) {
     let r2;
     this.parts = [];
-    let c2 = 0, a2 = 0;
-    const u2 = t2.length - 1, d2 = this.parts, [f2, v2] = V(t2, s2);
-    if (this.el = N.createElement(f2, n2), C.currentNode = this.el.content, 2 === s2 || 3 === s2) {
+    let l2 = 0, a2 = 0;
+    const u2 = t2.length - 1, d2 = this.parts, [f2, v2] = N(t2, i2);
+    if (this.el = S.createElement(f2, e2), P.currentNode = this.el.content, 2 === i2 || 3 === i2) {
       const t3 = this.el.content.firstChild;
       t3.replaceWith(...t3.childNodes);
     }
-    for (; null !== (r2 = C.nextNode()) && d2.length < u2; ) {
+    for (; null !== (r2 = P.nextNode()) && d2.length < u2; ) {
       if (1 === r2.nodeType) {
-        if (r2.hasAttributes()) for (const t3 of r2.getAttributeNames()) if (t3.endsWith(e)) {
-          const i2 = v2[a2++], s3 = r2.getAttribute(t3).split(h), e2 = /([.?@])?(.*)/.exec(i2);
-          d2.push({ type: 1, index: c2, name: e2[2], strings: s3, ctor: "." === e2[1] ? H : "?" === e2[1] ? I : "@" === e2[1] ? L : k }), r2.removeAttribute(t3);
-        } else t3.startsWith(h) && (d2.push({ type: 6, index: c2 }), r2.removeAttribute(t3));
-        if ($.test(r2.tagName)) {
-          const t3 = r2.textContent.split(h), s3 = t3.length - 1;
-          if (s3 > 0) {
-            r2.textContent = i ? i.emptyScript : "";
-            for (let i2 = 0; i2 < s3; i2++) r2.append(t3[i2], l()), C.nextNode(), d2.push({ type: 2, index: ++c2 });
-            r2.append(t3[s3], l());
+        if (r2.hasAttributes()) for (const t3 of r2.getAttributeNames()) if (t3.endsWith(h)) {
+          const i3 = v2[a2++], s2 = r2.getAttribute(t3).split(o), e3 = /([.?@])?(.*)/.exec(i3);
+          d2.push({ type: 1, index: l2, name: e3[2], strings: s2, ctor: "." === e3[1] ? I : "?" === e3[1] ? L : "@" === e3[1] ? z : H }), r2.removeAttribute(t3);
+        } else t3.startsWith(o) && (d2.push({ type: 6, index: l2 }), r2.removeAttribute(t3));
+        if (y.test(r2.tagName)) {
+          const t3 = r2.textContent.split(o), i3 = t3.length - 1;
+          if (i3 > 0) {
+            r2.textContent = s ? s.emptyScript : "";
+            for (let s2 = 0; s2 < i3; s2++) r2.append(t3[s2], c()), P.nextNode(), d2.push({ type: 2, index: ++l2 });
+            r2.append(t3[i3], c());
           }
         }
-      } else if (8 === r2.nodeType) if (r2.data === o) d2.push({ type: 2, index: c2 });
+      } else if (8 === r2.nodeType) if (r2.data === n) d2.push({ type: 2, index: l2 });
       else {
         let t3 = -1;
-        for (; -1 !== (t3 = r2.data.indexOf(h, t3 + 1)); ) d2.push({ type: 7, index: c2 }), t3 += h.length - 1;
+        for (; -1 !== (t3 = r2.data.indexOf(o, t3 + 1)); ) d2.push({ type: 7, index: l2 }), t3 += o.length - 1;
       }
-      c2++;
+      l2++;
     }
   }
   static createElement(t2, i2) {
-    const s2 = r.createElement("template");
+    const s2 = l.createElement("template");
     return s2.innerHTML = t2, s2;
   }
 }
-function S(t2, i2, s2 = t2, e2) {
-  if (i2 === T) return i2;
+function M(t2, i2, s2 = t2, e2) {
+  if (i2 === E) return i2;
   let h2 = void 0 !== e2 ? s2._$Co?.[e2] : s2._$Cl;
-  const o2 = c(i2) ? void 0 : i2._$litDirective$;
-  return h2?.constructor !== o2 && (h2?._$AO?.(false), void 0 === o2 ? h2 = void 0 : (h2 = new o2(t2), h2._$AT(t2, s2, e2)), void 0 !== e2 ? (s2._$Co ??= [])[e2] = h2 : s2._$Cl = h2), void 0 !== h2 && (i2 = S(t2, h2._$AS(t2, i2.values), h2, e2)), i2;
+  const o2 = a(i2) ? void 0 : i2._$litDirective$;
+  return h2?.constructor !== o2 && (h2?._$AO?.(false), void 0 === o2 ? h2 = void 0 : (h2 = new o2(t2), h2._$AT(t2, s2, e2)), void 0 !== e2 ? (s2._$Co ??= [])[e2] = h2 : s2._$Cl = h2), void 0 !== h2 && (i2 = M(t2, h2._$AS(t2, i2.values), h2, e2)), i2;
 }
-class M {
+class R {
   constructor(t2, i2) {
     this._$AV = [], this._$AN = void 0, this._$AD = t2, this._$AM = i2;
   }
@@ -13311,29 +13306,29 @@ class M {
     return this._$AM._$AU;
   }
   u(t2) {
-    const { el: { content: i2 }, parts: s2 } = this._$AD, e2 = (t2?.creationScope ?? r).importNode(i2, true);
-    C.currentNode = e2;
-    let h2 = C.nextNode(), o2 = 0, n2 = 0, l2 = s2[0];
-    for (; void 0 !== l2; ) {
-      if (o2 === l2.index) {
+    const { el: { content: i2 }, parts: s2 } = this._$AD, e2 = (t2?.creationScope ?? l).importNode(i2, true);
+    P.currentNode = e2;
+    let h2 = P.nextNode(), o2 = 0, n2 = 0, r2 = s2[0];
+    for (; void 0 !== r2; ) {
+      if (o2 === r2.index) {
         let i3;
-        2 === l2.type ? i3 = new R(h2, h2.nextSibling, this, t2) : 1 === l2.type ? i3 = new l2.ctor(h2, l2.name, l2.strings, this, t2) : 6 === l2.type && (i3 = new z(h2, this, t2)), this._$AV.push(i3), l2 = s2[++n2];
+        2 === r2.type ? i3 = new k(h2, h2.nextSibling, this, t2) : 1 === r2.type ? i3 = new r2.ctor(h2, r2.name, r2.strings, this, t2) : 6 === r2.type && (i3 = new Z(h2, this, t2)), this._$AV.push(i3), r2 = s2[++n2];
       }
-      o2 !== l2?.index && (h2 = C.nextNode(), o2++);
+      o2 !== r2?.index && (h2 = P.nextNode(), o2++);
     }
-    return C.currentNode = r, e2;
+    return P.currentNode = l, e2;
   }
   p(t2) {
     let i2 = 0;
     for (const s2 of this._$AV) void 0 !== s2 && (void 0 !== s2.strings ? (s2._$AI(t2, s2, i2), i2 += s2.strings.length - 2) : s2._$AI(t2[i2])), i2++;
   }
 }
-class R {
+class k {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
   constructor(t2, i2, s2, e2) {
-    this.type = 2, this._$AH = E, this._$AN = void 0, this._$AA = t2, this._$AB = i2, this._$AM = s2, this.options = e2, this._$Cv = e2?.isConnected ?? true;
+    this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t2, this._$AB = i2, this._$AM = s2, this.options = e2, this._$Cv = e2?.isConnected ?? true;
   }
   get parentNode() {
     let t2 = this._$AA.parentNode;
@@ -13347,7 +13342,7 @@ class R {
     return this._$AB;
   }
   _$AI(t2, i2 = this) {
-    t2 = S(this, t2, i2), c(t2) ? t2 === E || null == t2 || "" === t2 ? (this._$AH !== E && this._$AR(), this._$AH = E) : t2 !== this._$AH && t2 !== T && this._(t2) : void 0 !== t2._$litType$ ? this.$(t2) : void 0 !== t2.nodeType ? this.T(t2) : u(t2) ? this.k(t2) : this._(t2);
+    t2 = M(this, t2, i2), a(t2) ? t2 === A || null == t2 || "" === t2 ? (this._$AH !== A && this._$AR(), this._$AH = A) : t2 !== this._$AH && t2 !== E && this._(t2) : void 0 !== t2._$litType$ ? this.$(t2) : void 0 !== t2.nodeType ? this.T(t2) : d(t2) ? this.k(t2) : this._(t2);
   }
   O(t2) {
     return this._$AA.parentNode.insertBefore(t2, this._$AB);
@@ -13356,38 +13351,38 @@ class R {
     this._$AH !== t2 && (this._$AR(), this._$AH = this.O(t2));
   }
   _(t2) {
-    this._$AH !== E && c(this._$AH) ? this._$AA.nextSibling.data = t2 : this.T(r.createTextNode(t2)), this._$AH = t2;
+    this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t2 : this.T(l.createTextNode(t2)), this._$AH = t2;
   }
   $(t2) {
-    const { values: i2, _$litType$: s2 } = t2, e2 = "number" == typeof s2 ? this._$AC(t2) : (void 0 === s2.el && (s2.el = N.createElement(P(s2.h, s2.h[0]), this.options)), s2);
+    const { values: i2, _$litType$: s2 } = t2, e2 = "number" == typeof s2 ? this._$AC(t2) : (void 0 === s2.el && (s2.el = S.createElement(V(s2.h, s2.h[0]), this.options)), s2);
     if (this._$AH?._$AD === e2) this._$AH.p(i2);
     else {
-      const t3 = new M(e2, this), s3 = t3.u(this.options);
+      const t3 = new R(e2, this), s3 = t3.u(this.options);
       t3.p(i2), this.T(s3), this._$AH = t3;
     }
   }
   _$AC(t2) {
-    let i2 = A.get(t2.strings);
-    return void 0 === i2 && A.set(t2.strings, i2 = new N(t2)), i2;
+    let i2 = C.get(t2.strings);
+    return void 0 === i2 && C.set(t2.strings, i2 = new S(t2)), i2;
   }
   k(t2) {
-    a(this._$AH) || (this._$AH = [], this._$AR());
+    u(this._$AH) || (this._$AH = [], this._$AR());
     const i2 = this._$AH;
     let s2, e2 = 0;
-    for (const h2 of t2) e2 === i2.length ? i2.push(s2 = new R(this.O(l()), this.O(l()), this, this.options)) : s2 = i2[e2], s2._$AI(h2), e2++;
+    for (const h2 of t2) e2 === i2.length ? i2.push(s2 = new k(this.O(c()), this.O(c()), this, this.options)) : s2 = i2[e2], s2._$AI(h2), e2++;
     e2 < i2.length && (this._$AR(s2 && s2._$AB.nextSibling, e2), i2.length = e2);
   }
-  _$AR(t2 = this._$AA.nextSibling, i2) {
-    for (this._$AP?.(false, true, i2); t2 !== this._$AB; ) {
-      const i3 = t2.nextSibling;
-      t2.remove(), t2 = i3;
+  _$AR(t2 = this._$AA.nextSibling, s2) {
+    for (this._$AP?.(false, true, s2); t2 !== this._$AB; ) {
+      const s3 = i(t2).nextSibling;
+      i(t2).remove(), t2 = s3;
     }
   }
   setConnected(t2) {
     void 0 === this._$AM && (this._$Cv = t2, this._$AP?.(t2));
   }
 }
-class k {
+class H {
   get tagName() {
     return this.element.tagName;
   }
@@ -13395,53 +13390,53 @@ class k {
     return this._$AM._$AU;
   }
   constructor(t2, i2, s2, e2, h2) {
-    this.type = 1, this._$AH = E, this._$AN = void 0, this.element = t2, this.name = i2, this._$AM = e2, this.options = h2, s2.length > 2 || "" !== s2[0] || "" !== s2[1] ? (this._$AH = Array(s2.length - 1).fill(new String()), this.strings = s2) : this._$AH = E;
+    this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t2, this.name = i2, this._$AM = e2, this.options = h2, s2.length > 2 || "" !== s2[0] || "" !== s2[1] ? (this._$AH = Array(s2.length - 1).fill(new String()), this.strings = s2) : this._$AH = A;
   }
   _$AI(t2, i2 = this, s2, e2) {
     const h2 = this.strings;
     let o2 = false;
-    if (void 0 === h2) t2 = S(this, t2, i2, 0), o2 = !c(t2) || t2 !== this._$AH && t2 !== T, o2 && (this._$AH = t2);
+    if (void 0 === h2) t2 = M(this, t2, i2, 0), o2 = !a(t2) || t2 !== this._$AH && t2 !== E, o2 && (this._$AH = t2);
     else {
       const e3 = t2;
       let n2, r2;
-      for (t2 = h2[0], n2 = 0; n2 < h2.length - 1; n2++) r2 = S(this, e3[s2 + n2], i2, n2), r2 === T && (r2 = this._$AH[n2]), o2 ||= !c(r2) || r2 !== this._$AH[n2], r2 === E ? t2 = E : t2 !== E && (t2 += (r2 ?? "") + h2[n2 + 1]), this._$AH[n2] = r2;
+      for (t2 = h2[0], n2 = 0; n2 < h2.length - 1; n2++) r2 = M(this, e3[s2 + n2], i2, n2), r2 === E && (r2 = this._$AH[n2]), o2 ||= !a(r2) || r2 !== this._$AH[n2], r2 === A ? t2 = A : t2 !== A && (t2 += (r2 ?? "") + h2[n2 + 1]), this._$AH[n2] = r2;
     }
     o2 && !e2 && this.j(t2);
   }
   j(t2) {
-    t2 === E ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t2 ?? "");
+    t2 === A ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t2 ?? "");
   }
 }
-class H extends k {
+class I extends H {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(t2) {
-    this.element[this.name] = t2 === E ? void 0 : t2;
+    this.element[this.name] = t2 === A ? void 0 : t2;
   }
 }
-class I extends k {
+class L extends H {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(t2) {
-    this.element.toggleAttribute(this.name, !!t2 && t2 !== E);
+    this.element.toggleAttribute(this.name, !!t2 && t2 !== A);
   }
 }
-class L extends k {
+class z extends H {
   constructor(t2, i2, s2, e2, h2) {
     super(t2, i2, s2, e2, h2), this.type = 5;
   }
   _$AI(t2, i2 = this) {
-    if ((t2 = S(this, t2, i2, 0) ?? E) === T) return;
-    const s2 = this._$AH, e2 = t2 === E && s2 !== E || t2.capture !== s2.capture || t2.once !== s2.once || t2.passive !== s2.passive, h2 = t2 !== E && (s2 === E || e2);
+    if ((t2 = M(this, t2, i2, 0) ?? A) === E) return;
+    const s2 = this._$AH, e2 = t2 === A && s2 !== A || t2.capture !== s2.capture || t2.once !== s2.once || t2.passive !== s2.passive, h2 = t2 !== A && (s2 === A || e2);
     e2 && this.element.removeEventListener(this.name, this, s2), h2 && this.element.addEventListener(this.name, this, t2), this._$AH = t2;
   }
   handleEvent(t2) {
     "function" == typeof this._$AH ? this._$AH.call(this.options?.host ?? this.element, t2) : this._$AH.handleEvent(t2);
   }
 }
-class z {
+class Z {
   constructor(t2, i2, s2) {
     this.element = t2, this.type = 6, this._$AN = void 0, this._$AM = i2, this.options = s2;
   }
@@ -13449,17 +13444,17 @@ class z {
     return this._$AM._$AU;
   }
   _$AI(t2) {
-    S(this, t2);
+    M(this, t2);
   }
 }
-const j = t.litHtmlPolyfillSupport;
-j?.(N, R), (t.litHtmlVersions ??= []).push("3.3.1");
-const B = (t2, i2, s2) => {
+const B = t.litHtmlPolyfillSupport;
+B?.(S, k), (t.litHtmlVersions ??= []).push("3.3.3");
+const D = (t2, i2, s2) => {
   const e2 = i2;
   let h2 = e2._$litPart$;
   if (void 0 === h2) {
     const t3 = null;
-    e2._$litPart$ = h2 = new R(i2.insertBefore(l(), t3), t3, void 0, {});
+    e2._$litPart$ = h2 = new k(i2.insertBefore(c(), t3), t3, void 0, {});
   }
   return h2._$AI(t2), h2;
 };
@@ -13487,6 +13482,8 @@ var TauriEvent;
   TauriEvent2["WINDOW_SCALE_FACTOR_CHANGED"] = "tauri://scale-change";
   TauriEvent2["WINDOW_THEME_CHANGED"] = "tauri://theme-changed";
   TauriEvent2["WINDOW_CREATED"] = "tauri://window-created";
+  TauriEvent2["WINDOW_SUSPENDED"] = "tauri://suspended";
+  TauriEvent2["WINDOW_RESUMED"] = "tauri://resumed";
   TauriEvent2["WEBVIEW_CREATED"] = "tauri://webview-created";
   TauriEvent2["DRAG_ENTER"] = "tauri://drag-enter";
   TauriEvent2["DRAG_OVER"] = "tauri://drag-over";
@@ -13638,7 +13635,7 @@ class MergeState {
     for (const k2 in merge_input) {
       const error = to_error(merge_input[k2]);
       if (error != null) {
-        templates.push(x`
+        templates.push(b`
           <details id="details_${k_uid(k2)}" class="merge-view">
             <summary>
               <code>${k2}</code><span class="if-details-closed">: ${error}</span>
@@ -13647,7 +13644,7 @@ class MergeState {
           </details>
         `);
       } else {
-        templates.push(x`
+        templates.push(b`
           <details open id="details_${k_uid(k2)}" class="merge-view">
             <!-- We will close this details element with javascript shortly. See below. -->
             <summary>
@@ -13737,7 +13734,7 @@ class MergeState {
       }
     }
     let target_element = replaceElementByIdWithNewEmptyDiv(unique_id);
-    B(x`${templates}`, target_element);
+    D(b`${templates}`, target_element);
     const parent_window = target_element.closest(".app-window");
     if (!parent_window) {
       throw `Element with id ${unique_id} must be a child of an element with class .app-window`;
@@ -13922,7 +13919,7 @@ function to_error(input) {
   } else if (unsupported_value.file.type != "Unsupported") {
     unreachable();
   }
-  return x`<b>error</b>: ${unsupported_value.file.value} (occurred on the
+  return b`<b>error</b>: ${unsupported_value.file.value} (occurred on the
     ${unsupported_value.side} side)`;
 }
 const SCROLL_MARGIN = 200;
@@ -13940,7 +13937,7 @@ function show_error_to_user(e2) {
   const dialogContentsElt = document.getElementById(
     "message_of_modal_dialog_with_message"
   );
-  B(`${String(e2)}`, dialogContentsElt);
+  D(`${String(e2)}`, dialogContentsElt);
   dialogElt.showModal();
   console.log("Done showing error to user.");
 }
@@ -13953,8 +13950,8 @@ async function run_and_show_any_errors_to_user(f2) {
 }
 window.addEventListener("DOMContentLoaded", async () => {
   const loading_elt = replaceElementByIdWithNewEmptyDiv("loading_message");
-  B(
-    x`
+  D(
+    b`
       <h2>Loading...</h2>
       <p>Getting the data we want to merge...</p>
     `,
@@ -13968,15 +13965,15 @@ window.addEventListener("DOMContentLoaded", async () => {
     await exit_fatal_error();
     unreachable();
   }
-  B(
-    x`
+  D(
+    b`
       <h2>Loading...</h2>
       <p>Rendering diffs...</p>
     `,
     loading_elt
   );
   const merge_views = MergeState.renderInDomElement("lit", input);
-  B(x``, loading_elt);
+  D(b``, loading_elt);
   const save_or_tell_user = async () => await run_and_show_any_errors_to_user(async () => {
     await save(merge_views.values());
   });
@@ -14031,4 +14028,4 @@ window.addEventListener("DOMContentLoaded", async () => {
     });
   }
 });
-//# sourceMappingURL=index-MPhP5O05.js.map
+//# sourceMappingURL=index-Bv_8lKAo.js.map
