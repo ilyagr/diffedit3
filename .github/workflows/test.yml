@@ -51,7 +51,7 @@ jobs:
       - name: setup node
         uses: actions/setup-node@v5
         with:
-          node-version: 21
+          node-version: 24
 
       - name: Remove old version of compiled and bundled JS
         shell: bash
