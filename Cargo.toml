@@ -4,7 +4,7 @@ default-members = ["."]
 
 [workspace.package]
 version = "0.6.1"  # Also update package.json and tauri.conf.json
-rust-version = "1.85"  # Also update test.yml
+rust-version = "1.92"  # Also update test.yml
 edition = "2024"
 license = "Apache-2.0"
 readme = "README.md"
@@ -26,32 +26,32 @@ include = ["/src", "/webapp/dist", "/*.md"]
 pkg-url = "{ repo }/releases/download/v{ version }/diffedit3-v{ version }-{ target }.{ archive-format }"
 
 [dependencies]
-clap = { version = "4.5.48", features = ["derive"] }
-indexmap = { version = "2.11.4", features = ["serde"] }
-open = "5.3.2"
+clap = { version = "4.6.10", features = ["derive"] }
+indexmap = { version = "2.15.0", features = ["serde"] }
+open = "5.4.5"
 parking_lot = "0.12.5"
 poem = { version = "3.1.12", features = ["embed"] }
-rust-embed = { version = "8.7.2" , features = ["include-exclude"] }
-serde = { version = "1.0.228", features = ["serde_derive"] }
-thiserror = "2.0.17"
-tokio = { version = "1.47.1", features = [
+rust-embed = { version = "8.14.0" , features = ["include-exclude"] }
+serde = { version = "1.0.230", features = ["serde_derive"] }
+thiserror = "2.0.21"
+tokio = { version = "1.55.0", features = [
     "macros",
     "rt-multi-thread",
     "signal",
 ] }
-toml = { version = "0.9.6" }
-tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }
-walkdir = "2.5.0"
+toml = { version = "0.9.12" }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+walkdir = "2.5.1"
 
 [dev-dependencies]
 assert_matches = "1.5.0"
-indoc = "2.0.6"
-insta = { version = "1.43.2", features = [
+indoc = "2.0.9"
+insta = { version = "1.49.0", features = [
     "redactions",
     "serde",
     "yaml",
     "json",
 ] }
 itertools = "0.14"
-tempfile = "3.23.0"
+tempfile = "3.27.0"
 txtar = "1.0.0"
