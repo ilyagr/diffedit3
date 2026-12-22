@@ -88,9 +88,9 @@ jobs:
         with:
           python-version: 3.12
       - name: Install uv
-        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.5.20"
+          version: "0.14.0"
       - name: Run Codespell
         run: uv run -- codespell && echo Codespell exited successfully
 
