@@ -133,14 +133,6 @@ pub struct FakeData;
 
 impl DataInterface for FakeData {
     fn scan(&self) -> Result<EntriesToCompare, DataReadError> {
-        // let mut two_sides_map = btreemap! {
-        //     "edited_file" => [
-        //           Some("First\nThird\nFourth\nFourthAndAHalf\n\nFifth\nSixth\n----\
-        // none two"),           Some("First\nSecond\nThird\nFifth\nSixth\n----\
-        // none\n")     ],
-        //     "deleted_file" => [Some("deleted"), None],
-        //     "added file" => [None, Some("added")]
-        // };
         #[rustfmt::skip]
         let two_sides_map = vec![
             (

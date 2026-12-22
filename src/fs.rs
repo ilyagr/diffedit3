@@ -459,8 +459,8 @@ mod tests {
           - type: Text
             value: somevalue
         "###);
-        // TODO: If the file is missing on LHS, an empty save should mean that the file
-        // should be deleted.
+        // TODO: If the file is missing on LHS, an empty save should mean that
+        // the file should be deleted.
         let () = input
             .save(IndexMap::from([string_pair("txt", "")]))
             .unwrap();
@@ -508,8 +508,8 @@ mod tests {
           - type: Text
             value: somevalue
         "###);
-        // TODO: If the file is missing on RHS, an empty save should mean that the file
-        // should stay deleted.
+        // TODO: If the file is missing on RHS, an empty save should mean that
+        // the file should stay deleted.
         let () = input
             .save(IndexMap::from([string_pair("txt", "")]))
             .unwrap();
@@ -572,8 +572,8 @@ mod tests {
           - type: Text
             value: somevalue
         "###);
-        // TODO: If the file is missing on RHS, an empty save should mean that the file
-        // should be deleted.
+        // TODO: If the file is missing on RHS, an empty save should mean that
+        // the file should be deleted.
         let () = input
             .save(IndexMap::from([string_pair("txt", "")]))
             .unwrap();
@@ -647,19 +647,21 @@ mod tests {
           - type: Text
             value: "New value\n"
         "###);
-        // TODO: This should not cause an error; this is what will happen if the user
-        // changes nothing and presses Save.
+        // TODO: This should not cause an error; this is what will happen if the
+        // user changes nothing and presses Save.
         let result = input.save(IndexMap::from([string_pair("test", "")]));
 
-        // The error is of kind IsADirectory, but we can't check that in stable Rust.
-        // (This also applies below) TODO: Could use `assert_debug_snapshot`,
-        // but that requires some redacting of the file path.
+        // The error is of kind IsADirectory, but we can't check that in stable
+        // Rust. (This also applies below) TODO: Could use
+        // `assert_debug_snapshot`, but that requires some redacting of the file
+        // path.
         assert_matches!(dbg!(result),
             Err(DataSaveError::IOError(path, _))
             if path.ends_with("edit/test")
         );
-        // It is OK to error out here, but it would be better to do something more
-        // intelligent. For example, the input could be marked as "Unsupported"
+        // It is OK to error out here, but it would be better to do something
+        // more intelligent. For example, the input could be marked as
+        // "Unsupported"
         let result = input.save(IndexMap::from([string_pair("test", "")]));
         assert_matches!(dbg!(result),
             Err(DataSaveError::IOError(path, _))

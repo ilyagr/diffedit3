@@ -2,8 +2,9 @@ use std::io;
 use std::sync::Arc;
 use std::time::Duration;
 
-// Using parking_lot::Mutex for a timeout. We could alternatively use tokio::sync::Mutex, but
-// the docs suggest only using it if absolutely necessary.
+// Using parking_lot::Mutex for a timeout. We could alternatively use
+// tokio::sync::Mutex, but the docs suggest only using it if absolutely
+// necessary.
 use parking_lot::Mutex;
 use poem::endpoint::EmbeddedFilesEndpoint;
 use poem::error::ResponseError;
@@ -78,9 +79,11 @@ fn get_merge_data(
     Data(input): Data<&DataInterfacePointer>,
 ) -> Result<Json<crate::EntriesToCompare>> {
     // TODO: We can consider wrapping this IO in `tokio::spawn_blocking`, but it
-    // doesn't seem crucial since there shouldn't actually be that much concurrency.
-    // TODO: Is there some notion of a separate "lock for reading" that would allow
-    // simultaneous reads?
+    // doesn't seem crucial since there shouldn't actually be that much
+    // concurrency.
+    //
+    // TODO: Is there some notion of a separate "lock for reading" that would
+    // allow simultaneous reads?
     let timeout = Duration::from_millis(200);
     let input = input
         .try_lock_for(timeout)
@@ -94,7 +97,8 @@ fn save(
     Json(data): Json<indexmap::IndexMap<String, String>>,
 ) -> Result<Json<()>> {
     // TODO: We can consider wrapping this IO in `tokio::spawn_blocking`, but it
-    // doesn't seem crucial since there shouldn't actually be that much concurrency.
+    // doesn't seem crucial since there shouldn't actually be that much
+    // concurrency.
     let timeout = Duration::from_secs(3);
     let mut input = input
         .try_lock_for(timeout)
@@ -169,18 +173,18 @@ pub async fn run_server(
         return Err(MergeToolError::FailedToOpenPort(error.unwrap()));
     };
 
-    // Get the actual address we bound to. The primary reason to do this instead of
-    // using `port` is to find out what port number the OS picked if we ended up
-    // requesting port 0.
+    // Get the actual address we bound to. The primary reason to do this instead
+    // of using `port` is to find out what port number the OS picked if we ended
+    // up requesting port 0.
     let socket_addr = acceptor_to_socket_address(&acceptor)?;
     // Now that the acceptor exists, the browser should be able to connect.
     let http_address = format!("http://{socket_addr}");
     println!("Listening at {http_address}.");
     if open_browser {
         tokio::task::spawn_blocking(move || {
-            // Use `spawn_blocking` since `webbrowser::open` may block (for text-mode
-            // browsers. TODO: find out if it blocks when running a fresh instance of
-            // `firefox` on Linux.)
+            // Use `spawn_blocking` since `webbrowser::open` may block (for
+            // text-mode browsers. TODO: find out if it blocks when running a
+            // fresh instance of `firefox` on Linux.)
             println!("Trying to launch a browser...");
             match open::that(http_address) {
                 Ok(_) => println!("Successfully launched browser."),
